@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⌨️ Seru Mengetik - Latihan buat Anak</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="title"><span>⌨️</span> Seru Mengetik</div>
+  </div>
+
+  <!-- LEVEL INFO -->
+  <div class="level-info">
+    <div class="level-badge">
+      <div class="level-num" id="levelNum">1</div>
+      <div>
+        <div class="level-name" id="levelName">Jari Jaga</div>
+        <div class="level-desc" id="levelDesc">Kenalan sama huruf</div>
+      </div>
+    </div>
+    <div class="progress-section">
+      <div class="progress-dots" id="progressDots"></div>
+    </div>
+  </div>
+
+  <!-- TARGET -->
+  <div class="target-area">
+    <div class="target-hint" id="targetHint">✏️ Tekan huruf yang menyala:</div>
+    <div class="target-text" id="targetText"></div>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span id="charCounter">0 / 0 huruf</span>
+    <span id="lessonCounter">Soal 1 / 5</span>
+  </div>
+
+  <!-- FINGER GUIDE -->
+  <div class="finger-guide" id="fingerGuide">
+    <div class="finger-label" id="fingerLabel">👆 Pakai jari: —</div>
+    <div class="finger-hand" id="fingerHand">
+      <div class="finger kp" data-finger="kp">Kp</div>
+      <div class="finger mn" data-finger="mn">Mn</div>
+      <div class="finger tg" data-finger="tg">Tg</div>
+      <div class="finger tl" data-finger="tl">Tl</div>
+      <div class="finger-space" data-finger="space">👍</div>
+      <div class="finger tr" data-finger="tr">Tl</div>
+      <div class="finger tgr" data-finger="tgr">Tg</div>
+      <div class="finger mnr" data-finger="mnr">Mn</div>
+      <div class="finger kpr" data-finger="kpr">Kp</div>
+    </div>
+    <div class="finger-legend">
+      <span><span class="badge kp"></span>Kelingking</span>
+      <span><span class="badge mn"></span>Manis</span>
+      <span><span class="badge tg"></span>Tengah</span>
+      <span><span class="badge tl"></span>Telunjuk</span>
+      <span><span class="badge space"></span>Ibu Jari</span>
+    </div>
+  </div>
+
+  <!-- KEYBOARD HINT -->
+  <div class="keyboard-hint">
+    <kbd>Esc</kbd> reset &nbsp;·&nbsp; <kbd>F2</kbd> pilih level
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="btn-row">
+    <button class="btn btn-primary" id="startBtn">▶ Mulai</button>
+    <button class="btn btn-warning" id="levelsBtn">📋 Level</button>
+    <button class="btn btn-danger" id="resetBtn">⟳ Reset</button>
+  </div>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-card">
+    <div class="result-emoji" id="resultEmoji">🎉</div>
+    <div class="result-title" id="resultTitle">Hebat!</div>
+    <div class="result-sub" id="resultSub">Kamu terus berkembang!</div>
+    <div class="stars" id="starsContainer"></div>
+    <div class="result-grid">
+      <div class="result-item">
+        <div class="r-label">Kecepatan</div>
+        <div class="r-value blue" id="rSpeed">0 KPM</div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">Akurasi</div>
+        <div class="r-value green" id="rAccuracy">0%</div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">Benar</div>
+        <div class="r-value gold" id="rCorrect">0</div>
+      </div>
+      <div class="result-item">
+        <div class="r-label">Salah</div>
+        <div class="r-value red" id="rWrong">0</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="nextBtn">➡ Level Lanjut</button>
+      <button class="btn btn-warning" id="retryBtn">🔄 Coba Lagi</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEVEL SELECT OVERLAY -->
+<div class="level-select-overlay" id="levelOverlay">
+  <div class="level-select-card">
+    <h2>📚 Pilih Level</h2>
+    <div class="level-grid" id="levelGrid"></div>
+    <button class="btn btn-danger" id="closeLevelsBtn">Tutup</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+<script
+levelsBtn.addEventListener('click', () => {
+  renderLevelGrid();
+  levelOverlay.classList.add('show');
+});
+
+closeLevelsBtn.addEventListener('click', () => {
+  levelOverlay.classList.remove('show');
+});
+
+levelOverlay.addEventListener('click', (e) => {
+  if (e.target === levelOverlay) levelOverlay.classList.remove('show');
+});
+
+// ============ CONFETTI ============
+function spawnConfetti() {
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+
+  const colors = ['#f5576c', '#4facfe', '#43e97b', '#f6b93b', '#a55eea', '#f093fb', '#00f2fe'];
+
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (Math.random() * 8 + 4) + 'px';
+    piece.style.height = (Math.random() * 8 + 4) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.animationDelay = (Math.random() * 1.5) + 's';
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => container.remove(), 5000);
+}
+
+// ============ EVENTS ============
+startBtn.addEventListener('click', startLesson);
+
+resetBtn.addEventListener('click', resetAll);
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (resultOverlay.classList.contains('show')) closeResult();
+    else if (levelOverlay.classList.contains('show')) levelOverlay.classList.remove('show');
+    else resetAll();
+  }
+});
+
+resultOverlay.addEventListener('click', (e) => {
+  if (e.target === resultOverlay) closeResult();
+});
+
+// ============ SPEED UPDATE LOOP ============
+setInterval(() => {
+  if (state.phase === 'playing') updateSpeedDisplay();
+}, 1000);
+
+// ============ INIT ============
+loadSave();
+resetAll();
+renderLevelGrid();
+
+console.log('🎮 Seru Mengetik siap!');
+console.log('📚 Total level:', LEVELS.length);
+</script>
+
+</body>
+</html>
